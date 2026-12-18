@@ -26,7 +26,11 @@ export const Contact = (props: {
   };
 
 
-  const handleSubmit = (e: any) => {};
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    console.log({ name, email, message });
+    setState(initialState);
+  };
 
   return (
     <div

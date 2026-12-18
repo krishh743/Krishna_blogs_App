@@ -20,6 +20,14 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Blog publishing
+
+Sign in or create an account, open **Create Post**, and publish a post with a title, summary, and body. Posts are saved in MongoDB and appear in the public blog list and detail pages.
+
+The public `GET /api/blogs` endpoint lists posts. `POST /api/blogs` creates a post and requires a signed-in user session.
+
+Copy `.env.example` to `.env.local` and replace its placeholders with your MongoDB connection string and a long random `NEXTAUTH_SECRET`. For deployment, configure those values in your hosting provider and set `NEXTAUTH_URL` to the production site URL. Never commit `.env.local` or share its secrets.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

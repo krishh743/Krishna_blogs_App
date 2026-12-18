@@ -7,20 +7,22 @@ import LoginPage from "@/app/auth/Login";
 
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [showModal, setShowModal] = useState(false);
-  const [loginCancel,setLoginCancel]=useState(false)
+  const [showSignupModal, setShowSignupModal] = useState(false);
+  const [showLoginModal, setShowLoginModal] = useState(false);
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
-  const handleOpenModal = () => {
-    setShowModal(true);
+  const handleOpenSignupModal = () => {
+    setShowSignupModal(true);
+    setShowLoginModal(false);
     setIsOpen(false);
   };
 
-  const handleOpenModalForLogin = ()=>{
-    setLoginCancel(true);
-
-  }
+  const handleOpenLoginModal = () => {
+    setShowLoginModal(true);
+    setShowSignupModal(false);
+    setIsOpen(false);
+  };
 
   return (
     <>
@@ -42,7 +44,7 @@ export const Navigation = () => {
 
         <div className="hidden sm:block">
           <h1 className="text-2xl font-extrabold bg-gradient-to-r from-orange-400 via-pink-500 to-purple-500 bg-clip-text text-transparent">
-            Techs Krishna
+            The Krishna
           </h1>
 
           <p className="text-xs text-gray-300 tracking-widest">
@@ -84,14 +86,14 @@ export const Navigation = () => {
       <div className="flex items-center gap-4 mt-4 md:mt-0">
 
         <button
-          onClick={handleOpenModal}
+          onClick={handleOpenSignupModal}
           className="px-6 py-2 rounded-full border border-orange-500 text-orange-400 hover:bg-orange-500 hover:text-white transition duration-300 shadow-lg"
         >
           Sign Up
         </button>
 
         <button
-          onClick={handleOpenModalForLogin}
+          onClick={handleOpenLoginModal}
           className="px-6 py-2 rounded-full bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 text-white shadow-xl hover:scale-105 transition duration-300"
         >
           Login
@@ -110,9 +112,26 @@ export const Navigation = () => {
   </div>
 </nav>
 
-      {/* Render Modal if showModal is true */}
-      {showModal && <Modal onClose={() => setShowModal(false)} />}
-        {loginCancel && <LoginPage onClose={()=>setLoginCancel(false)} />}
-      </>
+      {/* Render Modals */}
+      {showSignupModal && (
+        <Modal
+          onClose={() => setShowSignupModal(false)}
+          openLogin={() => {
+            setShowSignupModal(false);
+            setShowLoginModal(true);
+          }}
+        />
+      )}
+
+      {showLoginModal && (
+        <LoginPage
+          onClose={() => setShowLoginModal(false)}
+          openSignup={() => {
+            setShowLoginModal(false);
+            setShowSignupModal(true);
+          }}
+        />
+      )}
+    </>
   );
 };
